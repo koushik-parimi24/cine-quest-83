@@ -173,30 +173,31 @@ export const ComingSoon = ({ movies, mediaType }: ComingSoonProps) => {
                   onClick={() => navigate(`/${mediaType}/${movie.id}`)}
                 >
                   {/* Backdrop Image */}
-                  <div className="relative h-32 sm:h-36">
+                  <div className="relative aspect-video bg-muted">
                     <img
                       src={getImageUrl(movie.backdrop_path || movie.poster_path, 'w500')}
                       alt={title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover block"
                       loading="lazy"
                     />
                     {/* Countdown Badge */}
-                    <div className="absolute top-2 left-2 bg-accent text-accent-foreground px-2 py-1 text-xs font-black uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
+                    <div className="absolute top-2 left-2 bg-accent text-accent-foreground px-2 py-1 text-[10px] sm:text-xs font-black uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
                       {formatReleaseDate(releaseDate)}
                     </div>
                     {/* Notify Button */}
                     <button
                       onClick={(e) => handleNotify(e, movie.id, title)}
-                      className={`absolute top-2 right-2 p-1.5 border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100 ${
+                      aria-label={isNotified ? 'Disable release notification' : 'Notify me on release'}
+                      className={`absolute top-2 right-2 h-8 w-8 flex items-center justify-center border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100 ${
                         isNotified 
                           ? 'bg-primary text-primary-foreground' 
                           : 'bg-background text-foreground'
                       }`}
                     >
                       {isNotified ? (
-                        <Bell className="h-3 w-3" strokeWidth={2.5} fill="currentColor" />
+                        <Bell className="h-3.5 w-3.5" strokeWidth={2.5} fill="currentColor" />
                       ) : (
-                        <BellOff className="h-3 w-3" strokeWidth={2.5} />
+                        <BellOff className="h-3.5 w-3.5" strokeWidth={2.5} />
                       )}
                     </button>
                   </div>

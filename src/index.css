@@ -174,9 +174,10 @@
     display: none;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     body {
       background-size: auto, auto, 20px 20px, 20px 20px;
+      background-attachment: scroll;
     }
   }
 }
@@ -385,10 +386,10 @@
 
 @layer utilities {
   .row-card {
-    width: clamp(8.65rem, 35vw, 12.5rem);
+    width: clamp(8.9rem, 39vw, 12.5rem);
   }
 
   .wide-row-card {
-    width: clamp(13.5rem, 58vw, 18rem);
+    width: clamp(14.5rem, 72vw, 18.5rem);
   }
 }

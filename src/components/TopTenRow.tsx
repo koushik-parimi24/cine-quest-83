@@ -71,13 +71,13 @@ const TopTenCard = ({
       transition={{ duration: 0.15, ease: [0.2, 0, 0, 1] }}
     >
       {/* Large Rank Number - Brutalist */}
-      <div className="relative z-10 flex items-end justify-center w-16 sm:w-20 md:w-24">
+      <div className="relative z-10 flex items-end justify-end min-w-[2.75rem] sm:min-w-[4rem] md:min-w-[5rem] pr-1">
         <span 
-          className="text-7xl sm:text-8xl md:text-9xl font-black leading-none select-none"
+          className="text-6xl sm:text-7xl md:text-8xl font-black leading-none select-none tracking-tighter"
           style={{
-            WebkitTextStroke: '4px hsl(var(--foreground))',
+            WebkitTextStroke: '3px hsl(var(--foreground))',
             WebkitTextFillColor: 'hsl(var(--primary))',
-            textShadow: '4px 4px 0px hsl(var(--foreground))'
+            textShadow: '3px 3px 0px hsl(var(--foreground))'
           }}
         >
           {rank}
@@ -86,18 +86,17 @@ const TopTenCard = ({
 
       {/* Poster Card - Brutalist */}
       <div 
-        className="relative -ml-4 w-[100px] sm:w-[120px] md:w-[140px] border-3 border-foreground shadow-[4px_4px_0px_hsl(var(--foreground))] group-hover:shadow-[6px_6px_0px_hsl(var(--primary))] transition-all duration-150 overflow-hidden"
-        style={{ borderWidth: '3px' }}
+        className="relative -ml-3 sm:-ml-4 w-[108px] sm:w-[126px] md:w-[144px] border-3 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] group-hover:shadow-[6px_6px_0px_hsl(var(--primary))] transition-all duration-150 overflow-hidden bg-card"
       >
         <img
           src={getImageUrl(movie.poster_path, 'w200')}
           alt={movie.title || movie.name || ''}
-          className="w-full aspect-[2/3] object-cover"
+          className="w-full aspect-[2/3] object-cover block"
           loading="lazy"
         />
 
         {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex flex-col justify-end p-2">
+        <div className="absolute inset-0 bg-black/80 opacity-0 md:group-hover:opacity-100 transition-opacity duration-150 hidden md:flex flex-col justify-end p-2">
           <div className="flex gap-1">
             <button 
               className="flex-1 py-1.5 bg-primary text-primary-foreground text-xs font-black uppercase border-2 border-foreground flex items-center justify-center gap-1"
@@ -129,19 +128,19 @@ export const TopTenRow = ({ title, movies, mediaType }: TopTenRowProps) => {
   const topTen = movies.slice(0, 10);
 
   return (
-    <div className="space-y-4 mb-8">
+    <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
       {/* Section Title - Brutalist */}
-      <div className="px-3 sm:px-4 lg:px-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div className="bg-primary text-primary-foreground px-4 py-2 border-3 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))]" style={{ borderWidth: '3px' }}>
-          <span className="text-xl sm:text-2xl font-black uppercase tracking-tight">TOP 10</span>
+      <div className="px-3 sm:px-4 lg:px-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="bg-primary text-primary-foreground px-3 py-1.5 sm:px-4 sm:py-2 border-3 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))]">
+          <span className="text-base sm:text-2xl font-black uppercase tracking-tight">TOP 10</span>
         </div>
-        <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight">{title}</h2>
-        <div className="h-1 min-w-12 flex-1 max-w-32 bg-accent" />
+        <h2 className="text-base sm:text-xl font-black uppercase tracking-tight">{title}</h2>
+        <div className="h-1 min-w-8 flex-1 max-w-32 bg-accent hidden sm:block" />
       </div>
 
       {/* Scrollable Row */}
       <div className="relative">
-        <div className="flex gap-2 sm:gap-4 overflow-x-scroll overflow-y-visible scrollbar-hide px-3 sm:px-4 lg:px-8 pt-4 pb-8">
+        <div className="flex gap-3 sm:gap-5 overflow-x-scroll overflow-y-visible scrollbar-hide px-3 sm:px-4 lg:px-8 pt-3 pb-6 sm:pb-8">
           {topTen.map((movie, index) => (
             <motion.div
               key={movie.id}

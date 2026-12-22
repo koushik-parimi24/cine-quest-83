@@ -27,7 +27,7 @@ const WatchLater = () => {
   };
 
   const handleSearch = (query: string) => {
-    navigate(`/search?q=${encodeURIComponent(query)}&type=movie`);
+    navigate(`/search?q=${encodeURIComponent(query)}`);
   };
 
   const handleToggleReminder = async () => {
@@ -35,34 +35,35 @@ const WatchLater = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-12">
       <Navbar onSearch={handleSearch} />
 
-      <div className="container mx-auto px-3 sm:px-4 lg:px-8 pt-24 sm:pt-32">
+      <div className="container mx-auto px-3 sm:px-4 lg:px-8 pt-20 sm:pt-28">
         {/* Header - Brutalist */}
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8"
+          className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8"
         >
           <div className="p-2 sm:p-3 bg-primary text-primary-foreground border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))]">
             <Bookmark className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight">
+          <h1 className="text-xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight">
             MY LIST
           </h1>
-          <div className="h-1 w-16 sm:w-24 bg-primary" />
+          <div className="hidden sm:block h-1 w-16 sm:w-24 bg-primary" />
           
           {/* Email Reminder Toggle */}
           {user && !prefLoading && (
             <button
               onClick={handleToggleReminder}
-              className={`ml-auto flex items-center gap-2 px-4 py-2 text-sm font-bold uppercase border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 ${
+              className={`ml-auto flex items-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold uppercase border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 ${
                 preferences.reminder_enabled 
                   ? 'bg-green-500 text-white' 
                   : 'bg-muted text-muted-foreground'
               }`}
               title={preferences.reminder_enabled ? 'Email reminders ON' : 'Email reminders OFF'}
+              aria-label={preferences.reminder_enabled ? 'Disable email reminders' : 'Enable email reminders'}
             >
               {preferences.reminder_enabled ? (
                 <>
@@ -103,7 +104,7 @@ const WatchLater = () => {
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5 md:gap-6 pt-4 pb-8"
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-5 md:gap-6 pt-2 pb-10"
           >
             {watchlist.map((item, index) => (
               <motion.div

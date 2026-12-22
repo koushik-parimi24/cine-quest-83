@@ -17,11 +17,11 @@ export const SkeletonRow = ({ title = true, count = 6 }: SkeletonRowProps) => {
       )}
       
       {/* Cards row */}
-      <div className="flex gap-4 overflow-hidden px-3 sm:px-4 lg:px-8">
+      <div className="flex gap-3 sm:gap-4 overflow-hidden px-3 sm:px-4 lg:px-8">
         {Array.from({ length: count }).map((_, i) => (
           <div 
             key={i} 
-            className="flex-shrink-0 w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px]"
+            className="flex-shrink-0 row-card"
             style={{ animationDelay: `${i * 50}ms` }}
           >
             <SkeletonCard />

@@ -20,7 +20,7 @@ export const Recommendations = ({ movies, title = 'RECOMMENDED FOR YOU' }: Recom
 
       {/* Scrollable Row */}
       <div className="relative">
-        <div className="flex gap-4 overflow-x-scroll overflow-y-visible scrollbar-hide px-3 sm:px-4 lg:px-8 pt-4 pb-8">
+        <div className="flex gap-3 sm:gap-4 overflow-x-scroll overflow-y-visible scrollbar-hide px-3 sm:px-4 lg:px-8 pt-3 pb-6 sm:pb-8">
           {movies.map((movie, index) => (
             <motion.div 
               key={movie.id} 

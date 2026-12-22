@@ -124,18 +124,19 @@ export const HeroCarousel = ({ movies, mediaType }: HeroCarouselProps) => {
 
   return (
     <motion.div
-      className="relative h-[68svh] min-h-[480px] sm:min-h-[560px] lg:h-[84vh] w-full overflow-hidden touch-pan-y"
+      className="relative min-h-[460px] sm:min-h-[540px] lg:h-[82vh] lg:min-h-[600px] w-full overflow-hidden touch-pan-y flex flex-col justify-end"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       drag="x"
+      dragDirectionLock
       dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.1}
+      dragElastic={0.08}
       onDragEnd={handleDragEnd}
     >
       <AnimatePresence mode="wait">
         <motion.div
           key={currentMovie.id}
-          initial={{ opacity: 0, scale: 1.05 }}
+          initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.2, 0, 0, 1] }}
@@ -147,78 +148,80 @@ export const HeroCarousel = ({ movies, mediaType }: HeroCarouselProps) => {
               backgroundImage: `url(${getBackdropUrl(currentMovie.backdrop_path)})`,
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-background/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/25 sm:bg-gradient-to-r sm:from-background sm:via-background/75 sm:to-transparent" />
+          <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-background via-background/10 to-background/30" />
         </motion.div>
       </AnimatePresence>
 
       <button
         onClick={goToPrev}
-        className="absolute left-3 top-24 hidden z-20 p-2 bg-primary text-primary-foreground border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] transition-all duration-100 hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] sm:flex sm:top-1/2 sm:-translate-y-1/2 sm:left-4 sm:p-3 sm:shadow-[4px_4px_0px_hsl(var(--foreground))] sm:hover:translate-x-[4px] sm:hover:translate-y-[4px]"
-        style={{ borderWidth: '2px' }}
+        aria-label="Previous featured title"
+        className="absolute left-3 top-1/2 -translate-y-1/2 hidden sm:flex z-20 p-2.5 lg:p-3 bg-primary text-primary-foreground border-2 border-foreground shadow-[4px_4px_0px_hsl(var(--foreground))] transition-all duration-100 hover:shadow-none hover:translate-x-[4px] hover:translate-y-[calc(-50%+4px)]"
       >
-        <ChevronLeft className="h-4 w-4 sm:h-6 sm:w-6" strokeWidth={3} />
+        <ChevronLeft className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={3} />
       </button>
       <button
         onClick={goToNext}
-        className="absolute right-3 top-24 hidden z-20 p-2 bg-primary text-primary-foreground border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] transition-all duration-100 hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] sm:flex sm:top-1/2 sm:-translate-y-1/2 sm:right-4 sm:p-3 sm:shadow-[4px_4px_0px_hsl(var(--foreground))] sm:hover:translate-x-[4px] sm:hover:translate-y-[4px]"
-        style={{ borderWidth: '2px' }}
+        aria-label="Next featured title"
+        className="absolute right-3 top-1/2 -translate-y-1/2 hidden sm:flex z-20 p-2.5 lg:p-3 bg-primary text-primary-foreground border-2 border-foreground shadow-[4px_4px_0px_hsl(var(--foreground))] transition-all duration-100 hover:shadow-none hover:translate-x-[4px] hover:translate-y-[calc(-50%+4px)]"
       >
-        <ChevronRight className="h-4 w-4 sm:h-6 sm:w-6" strokeWidth={3} />
+        <ChevronRight className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={3} />
       </button>
 
-      <div className="relative z-10 flex h-full items-end pb-28 sm:pb-36 lg:pb-40">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pb-20">
+        <div className="container mx-auto px-3 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentMovie.id}
-              initial={{ opacity: 0, x: -40 }}
+              initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 40 }}
-              transition={{ duration: 0.25, ease: [0.2, 0, 0, 1] }}
-              className="max-w-3xl space-y-4 sm:space-y-6 lg:max-w-4xl"
+              exit={{ opacity: 0, x: 24 }}
+              transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+              className="max-w-3xl space-y-3 sm:space-y-5 lg:max-w-4xl"
             >
-              <h1 className="max-w-[12ch] text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem] font-black uppercase leading-[0.9] tracking-tighter text-foreground">
+              <h1 className="max-w-[16ch] sm:max-w-[13ch] text-[1.9rem] min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5rem] font-black uppercase leading-[0.95] tracking-tighter text-foreground">
                 {title}
               </h1>
 
-              <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-                <span className="bg-primary text-primary-foreground px-3 py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
-                  SCORE {currentMovie.vote_average.toFixed(1)}
-                </span>
-                <span className="bg-secondary text-secondary-foreground px-3 py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
-                  {currentMovie.release_date?.split('-')[0] || currentMovie.first_air_date?.split('-')[0]}
-                </span>
-                <span className="bg-accent text-accent-foreground px-3 py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
-                  {mediaType === 'movie' ? 'MOVIE' : 'TV SERIES'}
+              <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+                {currentMovie.vote_average > 0 && (
+                  <span className="bg-primary text-primary-foreground px-2.5 py-1 sm:px-3 sm:py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
+                    SCORE {currentMovie.vote_average.toFixed(1)}
+                  </span>
+                )}
+                {(currentMovie.release_date || currentMovie.first_air_date) && (
+                  <span className="bg-secondary text-secondary-foreground px-2.5 py-1 sm:px-3 sm:py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
+                    {currentMovie.release_date?.split('-')[0] || currentMovie.first_air_date?.split('-')[0]}
+                  </span>
+                )}
+                <span className="bg-accent text-accent-foreground px-2.5 py-1 sm:px-3 sm:py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
+                  {mediaType === 'movie' ? 'MOVIE' : 'TV SHOW'}
                 </span>
               </div>
 
-              <p className="max-w-2xl text-sm sm:text-base lg:text-lg font-medium text-foreground/80 line-clamp-3 sm:line-clamp-4">
+              <p className="max-w-2xl text-xs min-[400px]:text-sm sm:text-base lg:text-lg font-medium text-foreground/85 line-clamp-3">
                 {currentMovie.overview}
               </p>
 
-              <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
+              <div className="flex items-stretch gap-2 sm:gap-3 pt-1">
                 <button
-                  className="w-full sm:w-auto px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 bg-primary text-primary-foreground font-black text-xs sm:text-sm md:text-base uppercase tracking-wide border-2 sm:border-3 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] sm:hover:translate-x-[4px] sm:hover:translate-y-[4px] transition-all duration-100 flex items-center justify-center gap-1.5 sm:gap-2"
-                  style={{ borderWidth: '2px' }}
+                  className="flex-1 sm:flex-none px-3 min-[400px]:px-4 sm:px-7 py-2.5 sm:py-3 bg-primary text-primary-foreground font-black text-xs sm:text-sm md:text-base uppercase tracking-wide border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
                   onClick={() => navigate(`/${mediaType}/${currentMovie.id}`)}
                 >
                   <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-current" />
-                  PLAY NOW
+                  <span>PLAY NOW</span>
                 </button>
                 <button
-                  className="w-full sm:w-auto px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 bg-background text-foreground font-black text-xs sm:text-sm md:text-base uppercase tracking-wide border-2 sm:border-3 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] sm:hover:translate-x-[4px] sm:hover:translate-y-[4px] transition-all duration-100 flex items-center justify-center gap-1.5 sm:gap-2"
-                  style={{ borderWidth: '2px' }}
+                  className="flex-1 sm:flex-none px-3 min-[400px]:px-4 sm:px-7 py-2.5 sm:py-3 bg-background text-foreground font-black text-xs sm:text-sm md:text-base uppercase tracking-wide border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
                   onClick={() => navigate(`/${mediaType}/${currentMovie.id}`)}
                 >
                   <Info className="h-4 w-4 sm:h-5 sm:w-5" />
-                  MORE INFO
+                  <span>INFO</span>
                 </button>
                 <button
-                  className="w-full sm:w-auto p-2.5 sm:p-3 bg-accent text-accent-foreground border-2 sm:border-3 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] sm:hover:translate-x-[4px] sm:hover:translate-y-[4px] transition-all duration-100 flex items-center justify-center"
-                  style={{ borderWidth: '2px' }}
+                  className="flex-shrink-0 w-11 sm:w-12 p-2.5 sm:p-3 bg-accent text-accent-foreground border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center"
                   onClick={handleWatchLater}
+                  aria-label={isInWatchLater ? 'Remove from watchlist' : 'Add to watchlist'}
                 >
                   {isInWatchLater ? (
                     <Check className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={3} />
@@ -232,16 +235,16 @@ export const HeroCarousel = ({ movies, mediaType }: HeroCarouselProps) => {
         </div>
       </div>
 
-      <div className="absolute bottom-16 sm:bottom-24 left-0 right-0 z-20">
-        <div className="flex items-center justify-center gap-3">
+      <div className="absolute bottom-4 sm:bottom-6 left-0 right-0 z-20">
+        <div className="flex items-center justify-center gap-2.5 sm:gap-3">
           {featuredMovies.map((movie, index) => (
             <button
               key={movie.id}
               onClick={() => goToSlide(index)}
               className={`relative transition-all duration-150 ${
                 index === currentIndex
-                  ? 'w-12 h-3 bg-primary border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]'
-                  : 'w-3 h-3 bg-muted border-2 border-foreground hover:bg-accent'
+                  ? 'w-10 sm:w-12 h-2.5 sm:h-3 bg-primary border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]'
+                  : 'w-2.5 sm:w-3 h-2.5 sm:h-3 bg-muted border-2 border-foreground hover:bg-accent'
               }`}
               aria-label={`Go to slide ${index + 1}`}
             >

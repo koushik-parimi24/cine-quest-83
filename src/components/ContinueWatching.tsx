@@ -57,7 +57,7 @@ export const ContinueWatching = ({ items: initialItems, onUpdate }: ContinueWatc
 
       {/* Scrollable Row */}
       <div className="relative">
-        <div className="flex gap-4 overflow-x-scroll overflow-y-visible scrollbar-hide px-3 sm:px-4 lg:px-8 pt-4 pb-8">
+        <div className="flex gap-3 sm:gap-4 overflow-x-scroll overflow-y-visible scrollbar-hide px-3 sm:px-4 lg:px-8 pt-3 pb-6 sm:pb-8">
           <AnimatePresence>
             {items.map((it) => (
               <motion.div
@@ -73,8 +73,9 @@ export const ContinueWatching = ({ items: initialItems, onUpdate }: ContinueWatc
                   onClick={() => handleRemove(it.id)}
                   className="absolute top-0 left-0 bg-destructive text-destructive-foreground p-1.5 z-10 border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100"
                   title="Remove from history"
+                  aria-label="Remove from history"
                 >
-                  <X className="h-3 w-3" strokeWidth={3} />
+                  <X className="h-3.5 w-3.5" strokeWidth={3} />
                 </button>
 
                 <MovieCard
@@ -90,6 +91,7 @@ export const ContinueWatching = ({ items: initialItems, onUpdate }: ContinueWatc
                     genre_ids: [],
                   }}
                   mediaType={it.mediaType}
+                  hidePosterTypeBadge
                 />
               </motion.div>
             ))}

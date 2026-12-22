@@ -345,7 +345,7 @@ const MovieDetails = () => {
   }, []);
 
   const handleSearch = (query: string) => {
-    navigate(`/search?q=${encodeURIComponent(query)}&type=${mediaType}`);
+    navigate(`/search?q=${encodeURIComponent(query)}`);
   };
 
   const handleNextEpisode = () => {
@@ -417,7 +417,7 @@ const MovieDetails = () => {
             <span className="text-xs sm:text-sm font-black uppercase">BACK</span>
           </motion.button>
 
-          <div className="grid lg:grid-cols-[280px,1fr] gap-6 lg:gap-8 items-start">
+          <div className="grid md:grid-cols-[220px,1fr] lg:grid-cols-[280px,1fr] gap-5 sm:gap-6 lg:gap-8 items-start">
             {/* Poster - Brutalist */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -427,83 +427,96 @@ const MovieDetails = () => {
               <img
                 src={getImageUrl(details.poster_path)}
                 alt={title}
-                className="w-full max-w-[280px] mx-auto lg:mx-0 border-3 border-foreground shadow-[6px_6px_0px_hsl(var(--foreground))]"
-                style={{ borderWidth: '3px' }}
+                className="w-full max-w-[190px] sm:max-w-[220px] lg:max-w-[280px] mx-auto md:mx-0 border-3 border-foreground shadow-[5px_5px_0px_hsl(var(--foreground))] bg-muted block"
               />
             </motion.div>
 
             {/* Details */}
             <motion.div 
-              className="space-y-4"
+              className="space-y-4 min-w-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
               {/* Title - Brutalist */}
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase leading-tight tracking-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase leading-tight tracking-tight text-center md:text-left">
                 {title}
               </h1>
               
               {details.tagline && (
-                <p className="text-sm sm:text-base md:text-lg text-muted-foreground font-bold uppercase tracking-wide">
+                <p className="text-xs sm:text-base md:text-lg text-muted-foreground font-bold uppercase tracking-wide text-center md:text-left">
                   "{details.tagline}"
                 </p>
               )}
 
               {/* Meta Info - Brutalist Badges */}
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                <span className="bg-primary text-primary-foreground px-2 sm:px-3 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
-                  <Star className="inline h-3 w-3 mr-1 fill-current" />
-                  {details.vote_average.toFixed(1)}
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-2.5">
+                <span className={`px-2.5 sm:px-3 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] ${
+                  mediaType === 'tv' ? 'bg-secondary text-secondary-foreground' : 'bg-accent text-accent-foreground'
+                }`}>
+                  {mediaType === 'tv' ? 'TV SHOW' : 'MOVIE'}
                 </span>
-                {details.release_date && (
-                  <span className="bg-secondary text-secondary-foreground px-2 sm:px-3 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
-                    <Calendar className="inline h-3 w-3 mr-1" />
-                    {new Date(details.release_date).getFullYear()}
+                {details.vote_average > 0 && (
+                  <span className="bg-primary text-primary-foreground px-2.5 sm:px-3 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] inline-flex items-center gap-1">
+                    <Star className="h-3 w-3 fill-current" />
+                    {details.vote_average.toFixed(1)}
                   </span>
                 )}
-                {details.runtime && (
-                  <span className="bg-accent text-accent-foreground px-2 sm:px-3 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
-                    <Clock className="inline h-3 w-3 mr-1" />
+                {(details.release_date || details.first_air_date) && (
+                  <span className="bg-foreground text-background px-2.5 sm:px-3 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] inline-flex items-center gap-1">
+                    <Calendar className="h-3 w-3" />
+                    {(details.release_date || details.first_air_date)?.split('-')[0]}
+                  </span>
+                )}
+                {details.runtime && details.runtime > 0 ? (
+                  <span className="bg-muted text-foreground px-2.5 sm:px-3 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] inline-flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
                     {Math.floor(details.runtime / 60)}H {details.runtime % 60}M
                   </span>
-                )}
+                ) : null}
+                {mediaType === 'tv' && details.number_of_seasons ? (
+                  <span className="bg-muted text-foreground px-2.5 sm:px-3 py-1 sm:py-1.5 font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
+                    {details.number_of_seasons} {details.number_of_seasons === 1 ? 'SEASON' : 'SEASONS'}
+                  </span>
+                ) : null}
               </div>
 
               {/* Genres - Brutalist */}
-              <div className="flex flex-wrap gap-2">
-                {details.genres.map(genre => (
-                  <span 
-                    key={genre.id} 
-                    className="px-2 sm:px-3 py-1 bg-muted text-foreground text-xs font-black uppercase border-2 border-foreground"
-                  >
-                    {genre.name}
-                  </span>
-                ))}
-              </div>
+              {details.genres?.length > 0 && (
+                <div className="flex flex-wrap justify-center md:justify-start gap-1.5 sm:gap-2">
+                  {details.genres.map(genre => (
+                    <span 
+                      key={genre.id} 
+                      className="px-2 sm:px-3 py-1 bg-muted text-foreground text-[11px] sm:text-xs font-black uppercase border-2 border-foreground"
+                    >
+                      {genre.name}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {/* Overview */}
               <div>
-                <h2 className="text-lg sm:text-xl font-black uppercase mb-2">OVERVIEW</h2>
+                <h2 className="text-base sm:text-xl font-black uppercase mb-1.5 sm:mb-2">OVERVIEW</h2>
                 <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">{details.overview}</p>
               </div>
 
               {/* Financial Info - Brutalist */}
-              {(details.budget || details.revenue) && (
-                <div className="flex flex-wrap gap-4">
+              {((details.budget ?? 0) > 0 || (details.revenue ?? 0) > 0) && (
+                <div className="flex flex-wrap gap-3 sm:gap-4">
                   {details.budget && details.budget > 0 && (
-                    <div className="bg-card p-3 border-2 border-foreground">
+                    <div className="bg-card p-3 border-2 border-foreground flex-1 sm:flex-none min-w-[120px]">
                       <h3 className="text-xs text-muted-foreground font-bold uppercase mb-1">BUDGET</h3>
-                      <p className="flex items-center gap-1 text-lg font-black">
+                      <p className="flex items-center gap-1 text-base sm:text-lg font-black">
                         <DollarSign className="h-4 w-4" />
                         {(details.budget / 1000000).toFixed(1)}M
                       </p>
                     </div>
                   )}
                   {details.revenue && details.revenue > 0 && (
-                    <div className="bg-card p-3 border-2 border-foreground">
+                    <div className="bg-card p-3 border-2 border-foreground flex-1 sm:flex-none min-w-[120px]">
                       <h3 className="text-xs text-muted-foreground font-bold uppercase mb-1">REVENUE</h3>
-                      <p className="flex items-center gap-1 text-lg font-black text-primary">
+                      <p className="flex items-center gap-1 text-base sm:text-lg font-black text-primary">
                         <DollarSign className="h-4 w-4" />
                         {(details.revenue / 1000000).toFixed(1)}M
                       </p>
@@ -513,9 +526,9 @@ const MovieDetails = () => {
               )}
 
               {/* Action Buttons - Brutalist */}
-              <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
+              <div className="flex flex-wrap items-stretch gap-2 sm:gap-3 pt-2">
                 <button
-                  className="px-4 sm:px-6 py-2 sm:py-3 bg-primary text-primary-foreground font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center gap-2"
+                  className="flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 bg-primary text-primary-foreground font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-2 whitespace-nowrap"
                   onClick={() => { if (!showPlayer) { try { addToHistory(); } catch {} } setShowPlayer(!showPlayer); }}
                 >
                   <Play className="h-4 w-4 fill-current" />
@@ -523,7 +536,7 @@ const MovieDetails = () => {
                 </button>
                 {trailer && (
                   <button
-                    className="px-4 sm:px-6 py-2 sm:py-3 bg-secondary text-secondary-foreground font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center gap-2"
+                    className="flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 bg-secondary text-secondary-foreground font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-2 whitespace-nowrap"
                     onClick={() => window.open(`https://www.youtube.com/watch?v=${trailer.key}`, '_blank')}
                   >
                     <Play className="h-4 w-4" />
@@ -531,7 +544,7 @@ const MovieDetails = () => {
                   </button>
                 )}
                 <button
-                  className="px-4 sm:px-6 py-2 sm:py-3 bg-accent text-accent-foreground font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center gap-2"
+                  className="px-4 sm:px-6 py-2.5 sm:py-3 bg-accent text-accent-foreground font-black text-xs sm:text-sm uppercase border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-2 whitespace-nowrap"
                   onClick={handleWatchLater}
                 >
                   {isInWatchLater ? <Check className="h-4 w-4" strokeWidth={3} /> : <Plus className="h-4 w-4" strokeWidth={3} />}
@@ -558,9 +571,9 @@ const MovieDetails = () => {
         >
           <div className="bg-card border-3 border-foreground shadow-[4px_4px_0px_hsl(var(--foreground))]" style={{ borderWidth: '3px' }}>
             {/* Server Selection */}
-            <div className="p-4 sm:p-6 border-b-2 border-foreground">
-              <h3 className="text-lg font-black uppercase mb-4">SELECT SERVER</h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
+            <div className="p-3 sm:p-6 border-b-2 border-foreground">
+              <h3 className="text-base sm:text-lg font-black uppercase mb-3 sm:mb-4">SELECT SERVER</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3">
                 {Object.entries(streamingServers).map(([key, server]) => (
                   <button
                     key={key}
@@ -568,14 +581,14 @@ const MovieDetails = () => {
                       setSelectedServer(key);
                       try { addToHistory(); } catch {}
                     }}
-                    className={`p-3 border-2 border-foreground font-black text-xs uppercase transition-all duration-100 ${
+                    className={`p-2.5 sm:p-3 border-2 border-foreground font-black text-xs uppercase transition-all duration-100 ${
                       selectedServer === key 
                         ? 'bg-primary text-primary-foreground shadow-[3px_3px_0px_hsl(var(--foreground))]' 
                         : 'bg-background hover:bg-muted shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]'
                     }`}
                   >
                     <div className="text-center">
-                      <div className="mb-1">{server.name}</div>
+                      <div className="mb-0.5 sm:mb-1">{server.name}</div>
                       <div className="text-[10px] opacity-70">{server.quality}</div>
                     </div>
                   </button>
@@ -585,17 +598,16 @@ const MovieDetails = () => {
 
             {/* Season & Episode Selection for TV Shows */}
             {mediaType === 'tv' && details?.seasons && (
-              <div className="p-4 sm:p-6 border-b-2 border-foreground">
-                <h3 className="text-lg font-black uppercase mb-4">SELECT EPISODE</h3>
-                <div className="grid sm:grid-cols-2 gap-4 mb-4">
+              <div className="p-3 sm:p-6 border-b-2 border-foreground">
+                <h3 className="text-base sm:text-lg font-black uppercase mb-3 sm:mb-4">SELECT EPISODE</h3>
+                <div className="grid sm:grid-cols-2 gap-3 sm:gap-4 mb-2 sm:mb-4">
                   {/* Season Selector */}
                   <div>
-                    <label className="text-xs font-black text-muted-foreground mb-2 block uppercase">SEASON</label>
+                    <label className="text-xs font-black text-muted-foreground mb-1.5 sm:mb-2 block uppercase">SEASON</label>
                     <select
                       value={selectedSeason}
                       onChange={(e) => setSelectedSeason(parseInt(e.target.value))}
-                      className="w-full px-4 py-3 bg-background border-3 border-foreground text-sm font-bold uppercase focus:outline-none focus:shadow-[4px_4px_0px_hsl(var(--primary))]"
-                      style={{ borderWidth: '3px' }}
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-background border-3 border-foreground text-base sm:text-sm font-bold uppercase focus:outline-none focus:shadow-[4px_4px_0px_hsl(var(--primary))]"
                     >
                       {details.seasons
                         .filter((s: any) => s.season_number > 0)
@@ -609,13 +621,12 @@ const MovieDetails = () => {
 
                   {/* Episode Selector */}
                   <div>
-                    <label className="text-xs font-black text-muted-foreground mb-2 block uppercase">EPISODE</label>
+                    <label className="text-xs font-black text-muted-foreground mb-1.5 sm:mb-2 block uppercase">EPISODE</label>
                     <select
                       value={selectedEpisode}
                       onChange={(e) => setSelectedEpisode(parseInt(e.target.value))}
                       disabled={loadingSeason}
-                      className="w-full px-4 py-3 bg-background border-3 border-foreground text-sm font-bold uppercase focus:outline-none focus:shadow-[4px_4px_0px_hsl(var(--primary))] disabled:opacity-50"
-                      style={{ borderWidth: '3px' }}
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-background border-3 border-foreground text-base sm:text-sm font-bold uppercase focus:outline-none focus:shadow-[4px_4px_0px_hsl(var(--primary))] disabled:opacity-50"
                     >
                       {seasonData?.episodes ? (
                         seasonData.episodes.map((ep: any) => (
@@ -633,28 +644,29 @@ const MovieDetails = () => {
             )}
 
             {/* Player */}
-            <div className="p-4 sm:p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-black uppercase">PLAYER</h3>
-                <div className="flex items-center gap-2">
+            <div className="p-3 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
+                <h3 className="text-base sm:text-lg font-black uppercase">PLAYER</h3>
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   {mediaType === "tv" && (
                     <button
                       onClick={handleNextEpisode}
-                      className="px-3 py-2 bg-primary text-primary-foreground text-xs font-black uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100"
+                      className="px-2.5 sm:px-3 py-1.5 sm:py-2 bg-primary text-primary-foreground text-[11px] sm:text-xs font-black uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100 whitespace-nowrap"
                     >
                       NEXT EP →
                     </button>
                   )}
                   <button 
                     onClick={() => { try { addToHistory(); } catch {} window.open(getCurrentStreamUrl(), '_blank'); }}
-                    className="px-3 py-2 bg-secondary text-secondary-foreground text-xs font-black uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100 flex items-center gap-1"
+                    className="px-2.5 sm:px-3 py-1.5 sm:py-2 bg-secondary text-secondary-foreground text-[11px] sm:text-xs font-black uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100 flex items-center gap-1 whitespace-nowrap"
                   >
                     <ExternalLink className="h-3 w-3" />
                     NEW TAB
                   </button>
                   <button 
                     onClick={() => setShowPlayer(false)}
-                    className="p-2 bg-destructive text-destructive-foreground border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100"
+                    aria-label="Close player"
+                    className="p-1.5 sm:p-2 bg-destructive text-destructive-foreground border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100"
                   >
                     <X className="h-4 w-4" strokeWidth={3} />
                   </button>
@@ -687,39 +699,39 @@ const MovieDetails = () => {
       )}
 
       {/* Cast & Crew - Brutalist */}
-      <div className="container mx-auto px-3 sm:px-4 lg:px-8 py-8 sm:py-12">
-        <div className="flex items-center gap-4 mb-6">
-          <h2 className="text-xl sm:text-2xl font-black uppercase">CAST & CREW</h2>
-          <div className="h-1 w-16 sm:w-24 bg-primary" />
+      <div className="container mx-auto px-3 sm:px-4 lg:px-8 py-6 sm:py-10">
+        <div className="flex items-center gap-4 mb-5 sm:mb-6">
+          <h2 className="text-lg sm:text-2xl font-black uppercase">CAST & CREW</h2>
+          <div className="h-1 w-14 sm:w-24 bg-primary" />
         </div>
         
         {director && (
           <div className="mb-4 sm:mb-6">
             <h3 className="text-xs sm:text-sm font-black text-muted-foreground uppercase mb-1">DIRECTOR</h3>
-            <p className="text-lg sm:text-xl font-black">{director.name}</p>
+            <p className="text-base sm:text-xl font-black">{director.name}</p>
           </div>
         )}
 
         {producers.length > 0 && (
           <div className="mb-4 sm:mb-6">
             <h3 className="text-xs sm:text-sm font-black text-muted-foreground uppercase mb-1">PRODUCERS</h3>
-            <p className="text-base sm:text-lg font-bold">{producers.map(p => p.name).join(', ')}</p>
+            <p className="text-sm sm:text-lg font-bold">{producers.map(p => p.name).join(', ')}</p>
           </div>
         )}
 
-        <h3 className="text-xs sm:text-sm font-black text-muted-foreground uppercase mb-4">CAST</h3>
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 sm:gap-4">
+        <h3 className="text-xs sm:text-sm font-black text-muted-foreground uppercase mb-3 sm:mb-4">CAST</h3>
+        <div className="grid grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 sm:gap-4">
           {credits?.cast.slice(0, 12).map(actor => (
-            <div key={actor.id} className="text-center">
-              <div className="border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] overflow-hidden mb-2">
+            <div key={actor.id} className="text-center min-w-0">
+              <div className="border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] overflow-hidden mb-2 bg-muted">
                 <img
                   src={getImageUrl(actor.profile_path, 'w200')}
                   alt={actor.name}
-                  className="w-full aspect-square object-cover"
+                  className="w-full aspect-square object-cover block"
                 />
               </div>
               <p className="font-black text-xs uppercase truncate">{actor.name}</p>
-              <p className="text-xs text-muted-foreground truncate">{actor.character}</p>
+              <p className="text-[11px] sm:text-xs text-muted-foreground truncate">{actor.character}</p>
             </div>
           ))}
         </div>

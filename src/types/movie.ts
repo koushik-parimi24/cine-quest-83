@@ -11,6 +11,7 @@ export interface Movie {
   first_air_date?: string;
   genre_ids: number[];
   media_type?: 'movie' | 'tv';
+  popularity?: number;
 }
 
 export interface MovieDetails extends Movie {

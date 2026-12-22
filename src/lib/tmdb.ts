@@ -71,13 +71,23 @@ export const tmdb = {
   },
 
   // Search movies or TV shows
-  search: async (query: string, mediaType: 'movie' | 'tv' = 'movie') => {
-    return callTmdbApi(`/search/${mediaType}`, `query=${encodeURIComponent(query)}`);
+  search: async (query: string, mediaType: 'movie' | 'tv' = 'movie', page = 1) => {
+    const params = new URLSearchParams({
+      query,
+      include_adult: 'false',
+      page: page.toString(),
+    });
+    return callTmdbApi(`/search/${mediaType}`, params.toString());
   },
 
   // Search across all types (movies, TV shows)
-  searchMulti: async (query: string) => {
-    return callTmdbApi('/search/multi', `query=${encodeURIComponent(query)}`);
+  searchMulti: async (query: string, page = 1) => {
+    const params = new URLSearchParams({
+      query,
+      include_adult: 'false',
+      page: page.toString(),
+    });
+    return callTmdbApi('/search/multi', params.toString());
   },
 
   // Get movie or TV show details
@@ -133,7 +143,7 @@ export const tmdb = {
 };
 
 // Helper functions for images
-export const getImageUrl = (path: string | null, size: 'w200' | 'w500' | 'original' = 'w500') => {
+export const getImageUrl = (path: string | null, size: 'w92' | 'w200' | 'w500' | 'original' = 'w500') => {
   if (!path) return '/placeholder.svg';
   return `${IMAGE_BASE_URL}/${size}${path}`;
 };

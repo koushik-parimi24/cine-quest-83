@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" fill="none">
+  <rect width="300" height="450" fill="#18181b"/>
+  <rect x="16" y="16" width="268" height="418" stroke="#3f3f46" stroke-width="4" stroke-dasharray="12 8"/>
+  <rect x="98" y="168" width="104" height="76" stroke="#71717a" stroke-width="6"/>
+  <circle cx="126" cy="194" r="9" fill="#71717a"/>
+  <path d="M104 236L138 202L162 224L180 208L196 236H104Z" fill="#71717a"/>
+  <text x="150" y="286" text-anchor="middle" fill="#a1a1aa" font-family="Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="2">NO POSTER</text>
+</svg>

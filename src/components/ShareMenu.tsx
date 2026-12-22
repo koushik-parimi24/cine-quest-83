@@ -30,8 +30,10 @@ export const ShareButton: React.FC<ShareButtonProps> = ({
       try {
         await navigator.share(shareData);
         toast.success("Shared successfully!");
-      } catch (err) {
-        console.error("Share failed:", err);
+      } catch (err: unknown) {
+        if (!(err instanceof Error && err.name === "AbortError")) {
+          console.error("Share failed:", err);
+        }
       }
     } else {
       try {
@@ -45,8 +47,10 @@ export const ShareButton: React.FC<ShareButtonProps> = ({
 
   return (
     <button
+      type="button"
       onClick={handleShare}
-      className="p-2 sm:p-3 bg-muted text-foreground border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100"
+      aria-label="Share title"
+      className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center bg-muted text-foreground border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex-shrink-0"
     >
       <Share2 className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.5} />
     </button>

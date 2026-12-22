@@ -70,21 +70,21 @@ export const GenreFilter = ({ mediaType, selectedGenre, onGenreSelect }: GenreFi
   }
 
   return (
-      <div className="relative py-4 sm:py-5">
+      <div className="relative py-3 sm:py-4">
       {/* Scrollable genre pills - Brutalist */}
-      <div className="flex gap-2 sm:gap-3 overflow-x-scroll md:flex-wrap md:overflow-visible scrollbar-hide px-3 sm:px-4 lg:px-8">
+      <div className="flex gap-2 sm:gap-2.5 overflow-x-auto overflow-y-hidden md:flex-wrap md:overflow-visible scrollbar-hide px-3 sm:px-4 lg:px-8 pb-1">
         {/* All button */}
         <motion.button
-          whileTap={{ scale: 0.95 }}
+          whileTap={{ scale: 0.96 }}
           onClick={() => onGenreSelect(null)}
           className={cn(
-            "flex-shrink-0 px-4 py-2 text-xs font-black uppercase tracking-wide transition-all duration-100 flex items-center gap-2 border-2 border-foreground",
+            "flex-shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-black uppercase tracking-wide transition-all duration-100 flex items-center gap-1.5 sm:gap-2 border-2 border-foreground",
             selectedGenre === null
-              ? "bg-primary text-primary-foreground shadow-[3px_3px_0px_hsl(var(--foreground))]"
+              ? "bg-primary text-primary-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] sm:shadow-[3px_3px_0px_hsl(var(--foreground))]"
               : "bg-background text-foreground hover:bg-muted shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
           )}
         >
-          <Film className="h-3.5 w-3.5" strokeWidth={2.5} />
+          <Film className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={2.5} />
           ALL
         </motion.button>
 
@@ -92,16 +92,16 @@ export const GenreFilter = ({ mediaType, selectedGenre, onGenreSelect }: GenreFi
         {genres.map((genre) => (
           <motion.button
             key={genre.id}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.96 }}
             onClick={() => onGenreSelect(selectedGenre === genre.id ? null : genre.id)}
             className={cn(
-              "flex-shrink-0 px-4 py-2 text-xs font-black uppercase tracking-wide transition-all duration-100 flex items-center gap-2 whitespace-nowrap border-2 border-foreground",
+              "flex-shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-black uppercase tracking-wide transition-all duration-100 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap border-2 border-foreground",
               selectedGenre === genre.id
-                ? "bg-primary text-primary-foreground shadow-[3px_3px_0px_hsl(var(--foreground))]"
+                ? "bg-primary text-primary-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] sm:shadow-[3px_3px_0px_hsl(var(--foreground))]"
                 : "bg-background text-foreground hover:bg-muted shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
             )}
           >
-            {genreIcons[genre.id] || <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />}
+            {genreIcons[genre.id] || <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={2.5} />}
             {genre.name}
           </motion.button>
         ))}

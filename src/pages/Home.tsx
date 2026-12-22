@@ -133,15 +133,21 @@ const Home = () => {
     navigate(`/search?q=${encodeURIComponent(query)}`);
   };
 
+  const handleMediaTypeChange = (nextType: MediaType) => {
+    setMediaType(nextType);
+    setSelectedGenre(null);
+    navigate(`/?type=${nextType}`, { replace: true });
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
         <Navbar onSearch={handleSearch} />
         <div className="pt-16">
           {/* Hero skeleton - Brutalist */}
-          <div className="h-[70vh] bg-muted border-b-3 border-foreground shimmer" style={{ borderBottomWidth: '3px' }} />
+          <div className="min-h-[420px] sm:h-[60vh] bg-muted border-b-3 border-foreground shimmer" />
           
-          <div className="container mx-auto px-3 sm:px-4 lg:px-8 py-8 space-y-8">
+          <div className="py-6 sm:py-8 space-y-8">
             <SkeletonRow />
             <SkeletonRow />
             <SkeletonRow />
@@ -152,7 +158,7 @@ const Home = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-10">
       <Navbar onSearch={handleSearch} />
 
       <div className="pt-16">
@@ -165,17 +171,19 @@ const Home = () => {
         )}
 
         {/* Genre Filter */}
-        <div className="relative -mt-12 z-20 bg-background border-t-3 border-foreground" style={{ borderTopWidth: '3px' }}>
-          <GenreFilter
-            mediaType={mediaType}
-            selectedGenre={selectedGenre}
-            onGenreSelect={setSelectedGenre}
-          />
+        <div className="relative z-20 bg-background border-t-3 border-b-3 border-foreground">
+          <div className="container mx-auto px-0">
+            <GenreFilter
+              mediaType={mediaType}
+              selectedGenre={selectedGenre}
+              onGenreSelect={setSelectedGenre}
+            />
+          </div>
         </div>
 
         {/* Genre-specific content */}
         {selectedGenre && (
-          <div className="container mx-auto px-3 sm:px-4 lg:px-8 py-6 sm:py-8">
+          <div className="container mx-auto px-0 py-5 sm:py-8">
             {loadingGenre ? (
               <SkeletonRow title={true} count={6} />
             ) : genreMovies.length > 0 ? (
@@ -190,21 +198,24 @@ const Home = () => {
 
         {/* Continue Watching */}
         {continueWatching.length > 0 && (
-          <div className="container mx-auto px-3 sm:px-4 lg:px-8 py-6 sm:py-8">
-            <ContinueWatching items={continueWatching} />
+          <div className="container mx-auto px-0 pt-6 sm:pt-8">
+            <ContinueWatching
+              items={continueWatching}
+              onUpdate={() => setContinueWatching(watchHistory.getAll())}
+            />
           </div>
         )}
 
         {/* Recommendations */}
         {recommendations.length > 0 && (
-          <div className="container mx-auto px-3 sm:px-4 lg:px-8 py-6 sm:py-8">
+          <div className="container mx-auto px-0 pt-2 sm:pt-4">
             <Recommendations movies={recommendations} />
           </div>
         )}
 
         {/* Because You Watched - Personalized sections */}
         {continueWatching.length > 0 && (
-          <div className="py-6 sm:py-8">
+          <div className="container mx-auto px-0 pt-2 sm:pt-4">
             {continueWatching.slice(0, 2).map((item) => (
               <BecauseYouWatched key={`byw-${item.id}`} historyItem={item} />
             ))}
@@ -213,41 +224,39 @@ const Home = () => {
 
         {/* Coming Soon - Upcoming releases */}
         {upcoming.length > 0 && mediaType === 'movie' && (
-          <div className="py-6 sm:py-8">
+          <div className="container mx-auto px-0 pt-4 sm:pt-6">
             <ComingSoon movies={upcoming} mediaType={mediaType} />
           </div>
         )}
       </div>
 
       {/* Media Type Toggle - Brutalist */}
-      <div className="container mx-auto px-3 sm:px-4 lg:px-8 py-6 sm:py-8">
-        <div className="flex items-center gap-3 sm:gap-4 mb-8 ml-5">
+      <div className="container mx-auto px-0 pt-6 sm:pt-8">
+        <div className="flex items-center gap-2.5 sm:gap-4 mb-6 sm:mb-8 px-3 sm:px-4 lg:px-8">
           <button
-            onClick={() => setMediaType('movie')}
-            className={`px-6 py-3 font-black text-sm uppercase tracking-wide border-3 border-foreground transition-all duration-100 ${
+            onClick={() => handleMediaTypeChange('movie')}
+            className={`px-4 sm:px-6 py-2.5 sm:py-3 font-black text-xs sm:text-sm uppercase tracking-wide border-3 border-foreground transition-all duration-100 ${
               mediaType === 'movie' 
-                ? 'bg-primary text-primary-foreground shadow-[4px_4px_0px_hsl(var(--foreground))]' 
+                ? 'bg-primary text-primary-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))]' 
                 : 'bg-background text-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]'
             }`}
-            style={{ borderWidth: '3px' }}
           >
             MOVIES
           </button>
           <button
-            onClick={() => setMediaType('tv')}
-            className={`px-6 py-3 font-black text-sm uppercase tracking-wide border-3 border-foreground transition-all duration-100 ${
+            onClick={() => handleMediaTypeChange('tv')}
+            className={`px-4 sm:px-6 py-2.5 sm:py-3 font-black text-xs sm:text-sm uppercase tracking-wide border-3 border-foreground transition-all duration-100 ${
               mediaType === 'tv' 
-                ? 'bg-primary text-primary-foreground shadow-[4px_4px_0px_hsl(var(--foreground))]' 
+                ? 'bg-primary text-primary-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))]' 
                 : 'bg-background text-foreground shadow-[2px_2px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]'
             }`}
-            style={{ borderWidth: '3px' }}
           >
             TV SHOWS
           </button>
         </div>
 
         {/* Content Rows */}
-        <div className="space-y-10">
+        <div className="space-y-6 sm:space-y-10">
           {/* Top 10 Trending */}
           <TopTenRow 
             title={`${mediaType === 'movie' ? 'MOVIES' : 'TV SHOWS'} TODAY`}
