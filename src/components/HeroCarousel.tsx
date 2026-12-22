@@ -124,7 +124,7 @@ export const HeroCarousel = ({ movies, mediaType }: HeroCarouselProps) => {
 
   return (
     <motion.div
-      className="relative min-h-[460px] sm:min-h-[540px] lg:h-[82vh] lg:min-h-[600px] w-full overflow-hidden touch-pan-y flex flex-col justify-end"
+      className="relative min-h-[420px] sm:min-h-[500px] lg:h-[78vh] lg:min-h-[560px] w-full overflow-hidden touch-pan-y flex flex-col justify-end"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       drag="x"
@@ -143,13 +143,22 @@ export const HeroCarousel = ({ movies, mediaType }: HeroCarouselProps) => {
           className="absolute inset-0"
         >
           <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            className="absolute inset-0 bg-cover bg-[center_20%] sm:bg-center bg-no-repeat"
             style={{
               backgroundImage: `url(${getBackdropUrl(currentMovie.backdrop_path)})`,
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/25 sm:bg-gradient-to-r sm:from-background sm:via-background/75 sm:to-transparent" />
-          <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-background via-background/10 to-background/30" />
+          {/* Mobile: keep top half completely clear, fade softly behind lower text */}
+          <div
+            className="absolute inset-0 sm:hidden"
+            style={{
+              background:
+                'linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background) / 0.94) 26%, hsl(var(--background) / 0.78) 40%, hsl(var(--background) / 0.25) 52%, transparent 64%)',
+            }}
+          />
+          {/* Desktop: lighter left & bottom fades so the backdrop stays vivid */}
+          <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-background/90 via-background/40 via-35% to-transparent to-65%" />
+          <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-background/95 via-background/20 via-30% to-transparent to-60%" />
         </motion.div>
       </AnimatePresence>
 
@@ -168,7 +177,7 @@ export const HeroCarousel = ({ movies, mediaType }: HeroCarouselProps) => {
         <ChevronRight className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={3} />
       </button>
 
-      <div className="relative z-10 pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pb-20">
+      <div className="relative z-10 pt-44 pb-10 sm:pt-28 sm:pb-14 lg:pb-16">
         <div className="container mx-auto px-3 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait">
             <motion.div
@@ -177,56 +186,56 @@ export const HeroCarousel = ({ movies, mediaType }: HeroCarouselProps) => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 24 }}
               transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-              className="max-w-3xl space-y-3 sm:space-y-5 lg:max-w-4xl"
+              className="max-w-2xl space-y-2 sm:space-y-3.5 lg:space-y-4 lg:max-w-3xl"
             >
-              <h1 className="max-w-[16ch] sm:max-w-[13ch] text-[1.9rem] min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5rem] font-black uppercase leading-[0.95] tracking-tighter text-foreground">
+              <h1 className="max-w-[20ch] sm:max-w-[16ch] text-[1.35rem] min-[400px]:text-[1.6rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl font-black uppercase leading-[0.98] tracking-tighter text-foreground drop-shadow-[0_1px_8px_hsl(var(--background)/0.65)]">
                 {title}
               </h1>
 
-              <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 {currentMovie.vote_average > 0 && (
-                  <span className="bg-primary text-primary-foreground px-2.5 py-1 sm:px-3 sm:py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
+                  <span className="bg-primary text-primary-foreground px-2 py-0.5 sm:px-2.5 sm:py-1 font-black text-[10px] sm:text-xs uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
                     SCORE {currentMovie.vote_average.toFixed(1)}
                   </span>
                 )}
                 {(currentMovie.release_date || currentMovie.first_air_date) && (
-                  <span className="bg-secondary text-secondary-foreground px-2.5 py-1 sm:px-3 sm:py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
+                  <span className="bg-secondary text-secondary-foreground px-2 py-0.5 sm:px-2.5 sm:py-1 font-black text-[10px] sm:text-xs uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
                     {currentMovie.release_date?.split('-')[0] || currentMovie.first_air_date?.split('-')[0]}
                   </span>
                 )}
-                <span className="bg-accent text-accent-foreground px-2.5 py-1 sm:px-3 sm:py-1.5 font-black text-[11px] sm:text-sm uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
+                <span className="bg-accent text-accent-foreground px-2 py-0.5 sm:px-2.5 sm:py-1 font-black text-[10px] sm:text-xs uppercase border-2 border-foreground shadow-[2px_2px_0px_hsl(var(--foreground))]">
                   {mediaType === 'movie' ? 'MOVIE' : 'TV SHOW'}
                 </span>
               </div>
 
-              <p className="max-w-2xl text-xs min-[400px]:text-sm sm:text-base lg:text-lg font-medium text-foreground/85 line-clamp-3">
+              <p className="max-w-xl text-[11px] min-[400px]:text-xs sm:text-sm lg:text-base font-medium leading-snug sm:leading-relaxed text-foreground/90 line-clamp-2 sm:line-clamp-3">
                 {currentMovie.overview}
               </p>
 
-              <div className="flex items-stretch gap-2 sm:gap-3 pt-1">
+              <div className="flex items-stretch gap-2 sm:gap-2.5 pt-0.5 sm:pt-1">
                 <button
-                  className="flex-1 sm:flex-none px-3 min-[400px]:px-4 sm:px-7 py-2.5 sm:py-3 bg-primary text-primary-foreground font-black text-xs sm:text-sm md:text-base uppercase tracking-wide border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
+                  className="flex-1 sm:flex-none px-3 min-[400px]:px-4 sm:px-6 py-2 sm:py-2.5 bg-primary text-primary-foreground font-black text-[11px] sm:text-sm uppercase tracking-wide border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
                   onClick={() => navigate(`/${mediaType}/${currentMovie.id}`)}
                 >
-                  <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-current" />
+                  <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current" />
                   <span>PLAY NOW</span>
                 </button>
                 <button
-                  className="flex-1 sm:flex-none px-3 min-[400px]:px-4 sm:px-7 py-2.5 sm:py-3 bg-background text-foreground font-black text-xs sm:text-sm md:text-base uppercase tracking-wide border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
+                  className="flex-1 sm:flex-none px-3 min-[400px]:px-4 sm:px-6 py-2 sm:py-2.5 bg-background text-foreground font-black text-[11px] sm:text-sm uppercase tracking-wide border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
                   onClick={() => navigate(`/${mediaType}/${currentMovie.id}`)}
                 >
-                  <Info className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <Info className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span>INFO</span>
                 </button>
                 <button
-                  className="flex-shrink-0 w-11 sm:w-12 p-2.5 sm:p-3 bg-accent text-accent-foreground border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center"
+                  className="flex-shrink-0 w-10 sm:w-11 p-2 sm:p-2.5 bg-accent text-accent-foreground border-2 border-foreground shadow-[3px_3px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_hsl(var(--foreground))] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 flex items-center justify-center"
                   onClick={handleWatchLater}
                   aria-label={isInWatchLater ? 'Remove from watchlist' : 'Add to watchlist'}
                 >
                   {isInWatchLater ? (
-                    <Check className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={3} />
+                    <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={3} />
                   ) : (
-                    <Plus className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={3} />
+                    <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={3} />
                   )}
                 </button>
               </div>
